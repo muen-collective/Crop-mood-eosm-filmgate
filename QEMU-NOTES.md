@@ -3,6 +3,11 @@
 Notes for bringing up an EOS M emulator **without touching the camera again**.
 The emulator is a development aid, not a substitute for a final camera stability test.
 
+**Build status (19 Dec):** qemu-eos v4.2.1 (commit `4b667a1`) configured and compiled in
+our Linux Docker container; the target `qemu-system-arm` and the `libmagiclantern.so`
+plugin are built. ROM0.BIN / ROM1.BIN / SFDATA.BIN from the camera are still needed
+before the first EOS M boot.
+
 ## 1. Get the ROM dumps from the camera (already likely done)
 
 Magic Lantern includes an automatic ROM backup (`CONFIG_AUTOBACKUP_ROM`, on by default
@@ -63,8 +68,10 @@ make plugins
 cp tests/plugin/libmagiclantern.so arm-softmmu/plugins/
 ```
 
-A Linux environment is the supported path. We have a Linux Docker container available;
-the build has not been run on this Mac yet.
+A Linux environment is the supported path. We configured/built it with the submodules
+`dtc`, `capstone`, `slirp` and `ui/keycodemapdb` populated (Ubuntu 24.04, GCC 13,
+`--target-list=arm-softmmu --enable-plugins --disable-docs --enable-vnc --disable-gtk
+--disable-sdl --disable-vte --disable-werror`).
 
 ## 3. ROM directory
 
