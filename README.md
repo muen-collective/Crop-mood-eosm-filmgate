@@ -1,6 +1,14 @@
 Magic Lantern
 =============
 
+> **Video OS settings redesign — `muen-collective` fork**
+>
+> This branch (`video-os-settings`) is our design exploration on top of
+> [shaneintherain/Crop-mood-eosm-filmgate](https://github.com/shaneintherain/Crop-mood-eosm-filmgate).
+> FilmGate's recording, crop and HDMI work stays in place; the first pass is a
+> redesign of the settings/menu surface only. See [REDESIGN.md](REDESIGN.md).
+> Nothing here is camera-tested yet.
+
 Magic Lantern (ML) is a software enhancement that offers increased
 functionality to the excellent Canon DSLR cameras.
   
