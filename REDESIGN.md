@@ -4,7 +4,10 @@
 **Fork:** [muen-collective/Crop-mood-eosm-filmgate](https://github.com/muen-collective/Crop-mood-eosm-filmgate)  
 **Upstream:** [shaneintherain/Crop-mood-eosm-filmgate](https://github.com/shaneintherain/Crop-mood-eosm-filmgate)  
 **Base:** `05eb468` (V10 work in `main`, 17 Dec 2026)  
-**Status:** design/branch setup — no camera build yet
+**Status:** first settings-only build installed for camera testing (21 Dec 2026).
+The first pass applies the Video OS blue selection palette to FilmGate's
+existing settings surface. The full five-tab Prototype 02 redesign is not yet
+implemented.
 
 ## Why this fork
 

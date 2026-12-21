@@ -344,10 +344,10 @@ int ui_hdmi_greys(void);   /* propvalues.c: 1 when overlays go to HDMI */
 #define UI_DIM       UI_GREY_LCD_HDMI(65, 28)   /* secondary text             */
 #define UI_MUTED     UI_GREY_LCD_HDMI(45, 20)   /* locked / read-only rows    */
 #define UI_UNIT      UI_GREY_LCD_HDMI(60, 28)   /* unit labels (FPS, GB...), meter letters, playback */
-#define UI_SEL       COLOR_ORANGE     /* selection fill: solid orange bar / panel */
-#define UI_SEL_TEXT  COLOR_BLACK      /* text on the selection      */
-#define UI_SEL_MUTED COLOR_GRAY(25)   /* locked text on the selection */
-#define UI_ACCENT    COLOR_ORANGE     /* the one accent (tab underline, long-press mark) */
+#define UI_SEL       COLOR_LIGHT_BLUE /* Video OS selection fill / focus bar */
+#define UI_SEL_TEXT  COLOR_WHITE      /* text on the selection      */
+#define UI_SEL_MUTED COLOR_GRAY(75)   /* locked text on the selection */
+#define UI_ACCENT    COLOR_CYAN       /* the one accent (tab underline, long-press mark) */
 #define UI_PILL      COLOR_GRAY(20)   /* recording time box, audio meter track */
 
 #define COLOR_DARK_GREEN1_MOD 21

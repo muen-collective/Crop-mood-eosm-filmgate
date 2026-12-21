@@ -7,7 +7,7 @@ class Bunch:
 
 # RBF loading code from rbfEditor, rebUtils.py
 # http://freecode.com/projects/rbfeditor
-_FNT_HDR_MAGIC 	= '\xE0\x0E\xF0\x0D\x03\x00\x00\x00'
+_FNT_HDR_MAGIC 	= b'\xE0\x0E\xF0\x0D\x03\x00\x00\x00'
 _FNT_HDR_SIZE	= 0x74
 _FNT_MAX_NAME 	= 64
 
@@ -22,7 +22,7 @@ def rbf_load(file):
     magic = file.read(len(_FNT_HDR_MAGIC))
     if magic == _FNT_HDR_MAGIC :
         fmt = "="+str(_FNT_MAX_NAME)+'s'
-        self.name		= struct.unpack(fmt,file.read(_FNT_MAX_NAME))[0]
+        self.name		= struct.unpack(fmt,file.read(_FNT_MAX_NAME))[0].decode('latin1')
         fmt = '=l'
         fmt_size = 4
         self._charSize 	= struct.unpack(fmt,file.read(fmt_size))[0]
@@ -39,10 +39,10 @@ def rbf_load(file):
         self.wTable		= []
         self.cTable		= []
 
-        self.width = 8 * self._charSize / self.height
+        self.width = 8 * self._charSize // self.height
         self.charCount = self._charLast - self.charFirst + 1
 
-        charlist = xrange(0, self.charCount)
+        charlist = range(0, self.charCount)
         file.seek(self._wmapAddr)
         for char in charlist:
             self.wTable.append(struct.unpack('=B',file.read(1))[0])

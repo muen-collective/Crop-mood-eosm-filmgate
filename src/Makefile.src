@@ -7,7 +7,7 @@ all:: autoexec.bin print_build_info
 clean::
 	$(call rm_files, *.o *.d *.i *.s autoexec autoexec.bin magiclantern magiclantern.bin)
 
-CFLAGS += \
+CFLAGS += -fcommon \
 	-DCONFIG_MAGICLANTERN=1 \
 	-DCONFIG_$(MODEL)=1 \
 	-DCONFIG_$(MODEL)_$(FW_VERSION)=1 \
@@ -407,4 +407,3 @@ FORCE:
 
 # fixme: better place for this?
 include $(BUILD_TOOLS_DIR)/Makefile
-
